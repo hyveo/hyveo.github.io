@@ -155,7 +155,7 @@ footer a{color:#9198A1}
       var t=document.createElement('table');t.className='vt mono';
       var dvr=null;for(var z=h.length-1;z>=0;z--){if(h[z].at.slice(0,10)<today&&h[z].versions){dvr=h[z];break;}}
       var dv=dvr?dvr.versions[k]||{}:null;
-      var pv=vprev&&vprev!==dvr?vprev.versions[k]:null;
+      var pv=null;
       var fm=FM[k]||{},hasM=Object.keys(fm).length>0;
       var hr=document.createElement('tr');['버전',hasM?'타입':'',hasM?'업로드':'','다운로드',pv?'변화':'',dv?'오늘':''].forEach(function(x){if(x==='')return;var th=document.createElement('th');th.textContent=x;hr.appendChild(th);});t.appendChild(hr);
       Object.keys(v).forEach(function(ver){var tr=document.createElement('tr');
@@ -179,8 +179,7 @@ footer a{color:#9198A1}
       var l=document.createElement('span');l.className='muted';l.textContent=p[1];
       var b=document.createElement('b');b.textContent=n(v);
       c.appendChild(l);c.appendChild(b);
-      if(day0){var dv0=p[0]==='total'?total(day0):(day0[p[0]]||0);var td=document.createElement('span');td.className='up mono';td.style.fontWeight='700';td.textContent='오늘 +'+n(v-dv0);c.appendChild(td);}
-      if(pv!=null){var u=document.createElement('span');u.className='up mono';u.textContent=(v-pv>=0?'+':'')+n(v-pv)+' 지난 기록 대비';c.appendChild(u);}
+      if(day0){var dv0=p[0]==='total'?total(day0):(day0[p[0]]||0);var td=document.createElement('span');td.className='up mono';td.style.fontWeight='700';td.textContent='오늘 00시부터 +'+n(v-dv0);c.appendChild(td);}
       stats.appendChild(c);
     });
     var periods=box.querySelector('.periods');
